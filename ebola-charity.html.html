@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UgandaCares — Hope for the Aged</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --gold: #C8941A;
+    --gold-light: #F5D87A;
+    --red: #A32D2D;
+    --deep: #0D1B2A;
+    --cream: #FAF6EF;
+    --text: #1A1208;
+    --muted: #6B5E4A;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 5%;
+    background: rgba(13,27,42,0.97);
+    backdrop-filter: blur(8px);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 700;
+    color: var(--gold-light);
+    letter-spacing: 0.02em;
+  }
+
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none; font-size: 0.9rem;
+    letter-spacing: 0.04em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+
+  .nav-cta {
+    background: var(--gold);
+    color: #fff; border: none; border-radius: 2px;
+    padding: 0.6rem 1.5rem; font-size: 0.85rem;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500; text-transform: uppercase;
+    letter-spacing: 0.08em; cursor: pointer;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: #a8790f; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--deep);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 7rem 5% 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(200,148,26,0.12) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .hero-text { position: relative; z-index: 1; }
+
+  .hero-tag {
+    display: inline-block;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-size: 0.72rem; letter-spacing: 0.16em;
+    text-transform: uppercase; padding: 0.4rem 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.8rem);
+    line-height: 1.05;
+    color: #fff;
+    font-weight: 900;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--gold-light);
+  }
+
+  .hero-sub {
+    font-size: 1.05rem; color: rgba(255,255,255,0.65);
+    line-height: 1.75; max-width: 480px;
+    margin-bottom: 2.5rem; font-weight: 300;
+  }
+
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: var(--gold);
+    color: #fff; border: none; border-radius: 2px;
+    padding: 1rem 2.2rem; font-size: 0.95rem;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500; text-transform: uppercase;
+    letter-spacing: 0.06em; cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover { background: #a8790f; transform: translateY(-1px); }
+
+  .btn-outline {
+    background: transparent;
+    color: rgba(255,255,255,0.8);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 2px;
+    padding: 1rem 2.2rem; font-size: 0.95rem;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400; text-transform: uppercase;
+    letter-spacing: 0.06em; cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--gold-light); color: var(--gold-light); }
+
+  /* Hero visual side */
+  .hero-visual {
+    display: flex; justify-content: center; align-items: center;
+    position: relative; z-index: 1;
+  }
+
+  .hero-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(200,148,26,0.3);
+    border-radius: 4px;
+    padding: 2.5rem;
+    max-width: 380px; width: 100%;
+  }
+
+  .stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem; }
+
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.6rem; font-weight: 700;
+    color: var(--gold-light);
+    line-height: 1;
+  }
+  .stat-label { font-size: 0.78rem; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 0.4rem; }
+
+  .progress-wrap { margin-bottom: 1.5rem; }
+  .progress-top { display: flex; justify-content: space-between; margin-bottom: 0.5rem; }
+  .progress-top span { font-size: 0.8rem; color: rgba(255,255,255,0.55); }
+  .progress-top strong { font-size: 0.8rem; color: var(--gold-light); }
+  .progress-bar { height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--gold); border-radius: 3px; width: 68%; transition: width 1s; }
+
+  .hero-card-cta {
+    display: block; text-align: center;
+    background: var(--gold); color: #fff;
+    border: none; border-radius: 2px;
+    padding: 0.9rem; font-size: 0.9rem;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500; text-transform: uppercase;
+    letter-spacing: 0.08em; cursor: pointer;
+    width: 100%; transition: background 0.2s;
+    text-decoration: none;
+  }
+  .hero-card-cta:hover { background: #a8790f; }
+
+  /* IMPACT STRIP */
+  .impact-strip {
+    background: var(--gold);
+    padding: 1.2rem 5%;
+    display: flex; justify-content: center; gap: 4rem;
+    flex-wrap: wrap;
+  }
+
+  .impact-item { text-align: center; }
+  .impact-item strong { font-size: 1.5rem; font-weight: 700; color: #fff; font-family: 'Playfair Display', serif; }
+  .impact-item span { display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255,255,255,0.8); margin-top: 0.2rem; }
+
+  /* ABOUT */
+  .about {
+    padding: 7rem 5%;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem;
+    align-items: center;
+    max-width: 1200px; margin: 0 auto;
+  }
+
+  .section-tag {
+    font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--gold); font-weight: 500; margin-bottom: 1rem; display: block;
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 700; line-height: 1.15;
+    margin-bottom: 1.5rem; color: var(--deep);
+  }
+
+  .about p {
+    color: var(--muted); line-height: 1.8; font-size: 1rem;
+    font-weight: 300; margin-bottom: 1rem;
+  }
+
+  .about-image {
+    background: var(--deep);
+    border-radius: 4px;
+    aspect-ratio: 4/5;
+    display: flex; flex-direction: column;
+    justify-content: flex-end;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-image::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, #1A4A3A 0%, #0D1B2A 60%, #3A1A0A 100%);
+  }
+
+  .about-image-overlay {
+    position: relative; z-index: 1;
+    border-left: 3px solid var(--gold);
+    padding-left: 1.2rem;
+  }
+
+  .about-image-overlay blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; color: #fff; font-style: italic; line-height: 1.5;
+    margin-bottom: 0.8rem;
+  }
+
+  .about-image-overlay cite { font-size: 0.8rem; color: var(--gold-light); letter-spacing: 0.05em; }
+
+  /* WHAT WE DO */
+  .programs {
+    background: var(--deep);
+    padding: 7rem 5%;
+  }
+
+  .programs-inner { max-width: 1200px; margin: 0 auto; }
+
+  .programs-head { text-align: center; margin-bottom: 4rem; }
+  .programs-head h2 { color: #fff; }
+  .programs-head .section-tag { color: var(--gold); }
+  .programs-head p { color: rgba(255,255,255,0.55); max-width: 520px; margin: 0 auto; font-size: 1rem; line-height: 1.7; }
+
+  .programs-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+  }
+
+  .program-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(200,148,26,0.15);
+    padding: 2.5rem 2rem;
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .program-card:hover {
+    background: rgba(200,148,26,0.08);
+    border-color: rgba(200,148,26,0.4);
+  }
+
+  .program-icon {
+    width: 48px; height: 48px;
+    border: 1px solid var(--gold);
+    border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.5rem;
+    font-size: 1.4rem;
+  }
+
+  .program-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; color: #fff;
+    margin-bottom: 0.8rem;
+  }
+
+  .program-card p {
+    font-size: 0.9rem; color: rgba(255,255,255,0.5);
+    line-height: 1.7; font-weight: 300;
+  }
+
+  /* DONATE SECTION */
+  .donate-section {
+    padding: 7rem 5%;
+    max-width: 900px; margin: 0 auto; text-align: center;
+  }
+
+  .donate-section h2 { margin-bottom: 1rem; }
+  .donate-section > p {
+    color: var(--muted); line-height: 1.8;
+    margin-bottom: 3rem; font-size: 1rem;
+  }
+
+  .amount-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .amount-btn {
+    border: 1px solid rgba(200,148,26,0.4);
+    background: transparent; border-radius: 2px;
+    padding: 1rem; font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; color: var(--deep);
+    cursor: pointer; transition: all 0.15s;
+  }
+
+  .amount-btn span { display: block; font-family: 'DM Sans', sans-serif; font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 0.25rem; }
+  .amount-btn:hover, .amount-btn.active {
+    background: var(--gold); border-color: var(--gold); color: #fff;
+  }
+  .amount-btn.active span, .amount-btn:hover span { color: rgba(255,255,255,0.8); }
+
+  .custom-amount {
+    display: flex; gap: 1rem; margin-bottom: 2rem;
+  }
+
+  .custom-amount input {
+    flex: 1; border: 1px solid rgba(200,148,26,0.4);
+    background: #fff; border-radius: 2px;
+    padding: 0.9rem 1.2rem; font-size: 1rem;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+  }
+
+  .custom-amount input::placeholder { color: #bbb; }
+  .custom-amount input:focus { outline: none; border-color: var(--gold); }
+
+  .donate-btn {
+    background: var(--gold); color: #fff;
+    border: none; border-radius: 2px;
+    padding: 1rem 2.5rem; font-size: 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500; text-transform: uppercase;
+    letter-spacing: 0.08em; cursor: pointer;
+    transition: background 0.2s;
+    width: 100%;
+  }
+  .donate-btn:hover { background: #a8790f; }
+
+  .trust-badges {
+    display: flex; justify-content: center; gap: 2.5rem;
+    margin-top: 2rem; flex-wrap: wrap;
+  }
+
+  .trust-badge {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-size: 0.8rem; color: var(--muted);
+  }
+
+  .trust-badge::before { content: '✓'; color: var(--gold); font-weight: 700; }
+
+  /* STORIES */
+  .stories {
+    background: #F0EBE0;
+    padding: 7rem 5%;
+  }
+
+  .stories-inner { max-width: 1200px; margin: 0 auto; }
+
+  .stories-head { margin-bottom: 3.5rem; }
+  .stories-head h2 { max-width: 480px; }
+
+  .stories-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+
+  .story-card {
+    background: #fff; padding: 2rem;
+    border-radius: 2px;
+  }
+
+  .story-meta { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.2rem; }
+
+  .story-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem; font-weight: 500; flex-shrink: 0;
+  }
+
+  .story-avatar.a { background: #FEF3C7; color: #92400E; }
+  .story-avatar.b { background: #D1FAE5; color: #065F46; }
+  .story-avatar.c { background: #DBEAFE; color: #1E40AF; }
+
+  .story-name { font-size: 0.9rem; font-weight: 500; }
+  .story-loc { font-size: 0.78rem; color: var(--muted); }
+
+  .story-card blockquote {
+    font-size: 0.92rem; line-height: 1.75; color: var(--muted);
+    font-weight: 300; font-style: italic;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--deep); color: rgba(255,255,255,0.55);
+    padding: 4rem 5% 2rem;
+  }
+
+  .footer-top {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    margin-bottom: 2rem;
+  }
+
+  .footer-brand .nav-logo { display: block; margin-bottom: 1rem; }
+  .footer-brand p { font-size: 0.85rem; line-height: 1.7; }
+
+  .footer-col h4 {
+    font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.12em;
+    color: #fff; margin-bottom: 1rem;
+  }
+
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 0.6rem; }
+  .footer-col a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+  .footer-col a:hover { color: var(--gold-light); }
+
+  .footer-bottom { display: flex; justify-content: space-between; font-size: 0.8rem; flex-wrap: wrap; gap: 1rem; }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; padding-top: 8rem; }
+    .hero-visual { display: none; }
+    .about { grid-template-columns: 1fr; gap: 3rem; }
+    .about-image { aspect-ratio: 16/9; }
+    .programs-grid { grid-template-columns: 1fr; }
+    .amount-grid { grid-template-columns: repeat(2, 1fr); }
+    .stories-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">UgandaCares</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#programs">Programs</a></li>
+    <li><a href="#stories">Stories</a></li>
+    <li><a href="#donate">Give</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('donate').scrollIntoView({behavior:'smooth'})">Donate Now</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-tag">Uganda · Ebola Recovery</div>
+    <h1>Restoring <em>Dignity</em><br>to Uganda's<br>Elderly Survivors</h1>
+    <p class="hero-sub">Thousands of elderly Ugandans bear the devastating aftermath of the Ebola outbreaks — left isolated, impoverished, and without care. We are here to change that.</p>
+    <div class="hero-actions">
+      <a href="#donate" class="btn-primary">Make a Donation</a>
+      <a href="#about" class="btn-outline">Learn More</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-card">
+      <div class="stat-row">
+        <div class="stat-item">
+          <div class="stat-num">3,200+</div>
+          <div class="stat-label">Elders Helped</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">12</div>
+          <div class="stat-label">Districts Reached</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">94%</div>
+          <div class="stat-label">Aid Efficiency</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">8 Yrs</div>
+          <div class="stat-label">On the Ground</div>
+        </div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-top">
+          <span>2025 Annual Goal</span>
+          <strong>68% raised</strong>
+        </div>
+        <div class="progress-bar"><div class="progress-fill"></div></div>
+      </div>
+      <a href="#donate" class="hero-card-cta">Give Today</a>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT STRIP -->
+<div class="impact-strip">
+  <div class="impact-item"><strong>$30,000</strong><span>Funds Distributed</span></div>
+  <div class="impact-item"><strong>47</strong><span>Partner Villages</span></div>
+  <div class="impact-item"><strong>18,000+</strong><span>Meals Provided Monthly</span></div>
+  <div class="impact-item"><strong>100%</strong><span>Donation Transparency</span></div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div>
+    <span class="section-tag">Our Mission</span>
+    <h2>Care Where It Is Needed Most</h2>
+    <p>The Ebola outbreaks in Uganda have left a trail of grief, stigma, and economic ruin — and no group has suffered more silently than the elderly. Often living alone, many survivors are shunned by frightened communities and lack access to food, medical care, or basic shelter.</p>
+    <p>UgandaCares works directly with village health workers and local community leaders to identify the most vulnerable elderly individuals and deliver targeted, dignified support — medical aid, nutritional assistance, trauma counselling, and social reintegration.</p>
+    <p>Every donation we receive goes directly to the field. Our lean structure means your generosity reaches the people who need it most, with full accountability and transparency.</p>
+    <br>
+    <a href="#programs" class="btn-primary" style="font-size:0.85rem;">See Our Programs</a>
+  </div>
+  <div class="about-image">
+    <div class="about-image-overlay">
+      <blockquote>"When I was sick, everyone left. UgandaCares gave me back my community."</blockquote>
+      <cite>— Nalwoga, 74, Mubende District</cite>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section class="programs" id="programs">
+  <div class="programs-inner">
+    <div class="programs-head">
+      <span class="section-tag">What We Do</span>
+      <h2>Holistic Support for Survivors</h2>
+      <p>We address every dimension of suffering — physical, emotional, and social — with programs designed in partnership with local communities.</p>
+    </div>
+    <div class="programs-grid">
+      <div class="program-card">
+        <div class="program-icon">🏥</div>
+        <h3>Medical Care</h3>
+        <p>Mobile health clinics visit remote villages to provide check-ups, medication, and post-Ebola syndrome management for elderly survivors who cannot travel.</p>
+      </div>
+      <div class="program-card">
+        <div class="program-icon">🍲</div>
+        <h3>Food Security</h3>
+        <p>Monthly nutritional packages reach over 1,800 elderly individuals, combating the malnutrition that deepens vulnerability to illness and despair.</p>
+      </div>
+      <div class="program-card">
+        <div class="program-icon">🧠</div>
+        <h3>Psychosocial Support</h3>
+        <p>Trauma counsellors and peer support groups help survivors process grief and stigma, rebuilding the sense of belonging that Ebola strips away.</p>
+      </div>
+      <div class="program-card">
+        <div class="program-icon">🏠</div>
+        <h3>Shelter & Safety</h3>
+        <p>Emergency shelter kits and home repairs ensure elderly survivors have a safe, dignified living environment as they recover and rebuild.</p>
+      </div>
+      <div class="program-card">
+        <div class="program-icon">📚</div>
+        <h3>Community Education</h3>
+        <p>We work with families and village leaders to dismantle Ebola stigma and reintegrate survivors into the social fabric of their communities.</p>
+      </div>
+      <div class="program-card">
+        <div class="program-icon">💼</div>
+        <h3>Livelihood Grants</h3>
+        <p>Small grants enable elderly survivors to restart income-generating activities — small trading, crafts, and farming — restoring independence and hope.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DONATE -->
+<section class="donate-section" id="donate">
+  <span class="section-tag">Make a Difference</span>
+  <h2>Your Gift Transforms Lives</h2>
+  <p>Every contribution — no matter the size — goes directly to supporting elderly Ebola survivors in Uganda. Choose an amount or enter your own.</p>
+
+  <div class="amount-grid">
+    <button class="amount-btn active" onclick="selectAmount(this, 25)">$25<span>Feeds one elder for a month</span></button>
+    <button class="amount-btn" onclick="selectAmount(this, 50)">$50<span>Medical check-up & meds</span></button>
+    <button class="amount-btn" onclick="selectAmount(this, 100)">$100<span>Full care package</span></button>
+    <button class="amount-btn" onclick="selectAmount(this, 250)">$250<span>Sponsors a village visit</span></button>
+  </div>
+
+  <div class="custom-amount">
+    <input type="number" id="custom-input" placeholder="Or enter a custom amount (USD)" min="1" oninput="setCustomAmount(this.value)">
+  </div>
+
+  <button class="donate-btn" onclick="donateWithPayPal()">
+    <img src="https://www.paypalobjects.com/webstatic/en_US/i/buttons/pp-acceptance-small.png" alt="PayPal" style="height:18px; vertical-align:middle; margin-right:8px;">
+    Donate Securely via PayPal
+  </button>
+
+  <div class="trust-badges">
+    <span class="trust-badge">SSL Secured</span>
+    <span class="trust-badge">Powered by PayPal</span>
+    <span class="trust-badge">94% to Beneficiaries</span>
+    <span class="trust-badge">Full Transparency Reports</span>
+  </div>
+</section>
+
+<!-- STORIES -->
+<section class="stories" id="stories">
+  <div class="stories-inner">
+    <div class="stories-head">
+      <span class="section-tag">Survivor Voices</span>
+      <h2>The People Behind the Numbers</h2>
+    </div>
+    <div class="stories-grid">
+      <div class="story-card">
+        <div class="story-meta">
+          <div class="story-avatar a">NA</div>
+          <div><div class="story-name">Nakato Agnes</div><div class="story-loc">Kasanda District, age 71</div></div>
+        </div>
+        <blockquote>"After my husband died of Ebola, even my children feared to come near me. The volunteers from UgandaCares were the first people to hold my hand again. They brought food, medicine, and hope when I had none."</blockquote>
+      </div>
+      <div class="story-card">
+        <div class="story-meta">
+          <div class="story-avatar b">MK</div>
+          <div><div class="story-name">Mwesigwa Kefa</div><div class="story-loc">Mubende District, age 68</div></div>
+        </div>
+        <blockquote>"I survived the virus but lost everything — my savings, my reputation, my health. The livelihood grant helped me restart my small shop. Now I can buy food for myself and help my grandchildren with school fees."</blockquote>
+      </div>
+      <div class="story-card">
+        <div class="story-meta">
+          <div class="story-avatar c">BO</div>
+          <div><div class="story-name">Birungi Olive</div><div class="story-loc">Fort Portal, age 77</div></div>
+        </div>
+        <blockquote>"I had nightmares every night. The counsellor came every week for months. She never gave up on me. Today I sleep. Today I laugh again with my neighbours. That is a miracle no medicine can give."</blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="nav-logo">UgandaCares</span>
+      <p>A registered charity dedicated to restoring dignity and health to elderly Ebola survivors across Uganda. Transparent, accountable, and wholly committed to the people we serve.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Organisation</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Our Team</a></li>
+        <li><a href="#">Annual Reports</a></li>
+        <li><a href="#">Financials</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Get Involved</h4>
+      <ul>
+        <li><a href="#donate">Donate</a></li>
+        <li><a href="#">Volunteer</a></li>
+        <li><a href="#">Partner With Us</a></li>
+        <li><a href="#">Fundraise</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#">info@ugandacares.org</a></li>
+        <li><a href="#">Kampala, Uganda</a></li>
+        <li><a href="#">Press Enquiries</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 UgandaCares. Charity No. UG/2017/0341.</span>
+    <span>Designed with ❤️ for Uganda's elders.</span>
+  </div>
+</footer>
+
+<script>
+  var selectedAmount = 25;
+
+  function selectAmount(btn, amount) {
+    document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    selectedAmount = amount;
+    document.getElementById('custom-input').value = '';
+  }
+
+  function setCustomAmount(val) {
+    document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('active'));
+    selectedAmount = parseFloat(val) || 0;
+  }
+
+  function donateWithPayPal() {
+    var amount = selectedAmount;
+    if (!amount || amount < 1) {
+      alert('Please select or enter a donation amount.');
+      return;
+    }
+    var paypalEmail = 'akachojoshua@gmail.com';
+    var description = encodeURIComponent('Donation to UgandaCares — Elderly Ebola Survivors');
+    var url = 'https://www.paypal.com/donate?business=' + encodeURIComponent(paypalEmail)
+      + '&amount=' + amount.toFixed(2)
+      + '&currency_code=USD'
+      + '&item_name=' + description
+      + '&no_recurring=0'
+      + '&return=https://ugandacares.org/thank-you'
+      + '&cancel_return=https://ugandacares.org';
+    window.open(url, '_blank');
+  }
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+</script>
+</body>
+</html>
